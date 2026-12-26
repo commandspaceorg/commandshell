@@ -1,0 +1,65 @@
+# Classic 16-color ANSI terminal palette with cyan and green accents
+
+[ui.outer_frame]
+border_type = "Rounded"
+fg = "DarkGray"
+sides = "ALL"
+style.bg = "Black"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[query]
+prompt = "› "
+prompt_style = { fg = "LightGreen", modifier = "BOLD" }
+style = { fg = "White", bg = "Black" }
+
+[query.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[results.frame]
+sides = ""
+style.bg = "Black"
+
+[results]
+style = { fg = "Gray" }
+current_style = { fg = "Black", bg = "LightCyan", modifier = "BOLD" }
+inactive_style = { fg = "DarkGray" }
+inactive_current_style = { fg = "Black", bg = "Cyan" }
+match_style = { modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "LightGreen", modifier = "BOLD" }
+
+[header.style]
+fg = "LightCyan"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "DarkGray"
+padding = [1, 0]
+style.bg = "Black"
+
+[footer.style]
+fg = "DarkGray"
+
+[preview_styles]
+header = { fg = "LightCyan", modifier = "BOLD" }
+rule = { fg = "DarkGray" }
+label = { fg = "LightYellow" }
+body = { fg = "Gray" }
+env_keys = { fg = "LightMagenta" }
+actions_header = { fg = "White", modifier = "BOLD" }
+bullet = { fg = "LightGreen" }
+action_name = { fg = "White", modifier = "BOLD" }
+action_alias = { fg = "LightBlue", modifier = "ITALIC" }
+action_desc = { fg = "DarkGray" }

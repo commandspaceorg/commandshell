@@ -1,0 +1,44 @@
+# Modern dark launcher with coral red accent
+
+[ui.frame]
+border_type = "Rounded"
+fg = "#2e3143"
+style.bg = "#15161e"
+
+[query]
+prompt = "  "
+prompt_style = { fg = "#ff6363" }
+style = { fg = "#ffffff", bg = "#1f212d" }
+
+[query.frame]
+sides = ""
+style.bg = "#1f212d"
+
+[results.frame]
+sides = ""
+style.bg = "#15161e"
+
+[results]
+style = { fg = "#a9b1d6" }
+current_style = { fg = "#ffffff", bg = "#252838", modifier = "BOLD" }
+inactive_style = { fg = "#565f89" }
+inactive_current_style = { fg = "#ff6363", bg = "#252838" }
+match_style = { fg = "#ff6363", modifier = "BOLD" }
+prefix_style = { fg = "#7aa2f7", modifier = "BOLD" }
+
+[header.style]
+fg = "#ff6363"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#15161e"
+
+[preview.frame]
+border_type = "Rounded"
+fg = "#2e3143"
+style.bg = "#13141b"
+padding = [0, 1]
+
+[footer.style]
+fg = "#565f89"

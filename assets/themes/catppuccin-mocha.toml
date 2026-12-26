@@ -1,0 +1,51 @@
+# Soothing pastel dark with mauve highlights
+
+[ui.outer_frame]
+border_type = "Rounded"
+fg = "#45475a"
+sides = "ALL"
+style.bg = "#1e1e2e"
+
+[ui.frame]
+sides = ""
+style.bg = "#1e1e2e"
+padding = [1, 0]
+
+[query]
+prompt = "◆ "
+prompt_style = { fg = "#b4befe", modifier = "BOLD" }
+style = { fg = "#cdd6f4", bg = "#313244" }
+
+[query.frame]
+sides = ""
+style.bg = "#313244"
+
+[results.frame]
+sides = ""
+style.bg = "#1e1e2e"
+
+[results]
+style = { fg = "#bac2de" }
+current_style = { fg = "#cdd6f4", bg = "#313244", modifier = "BOLD" }
+inactive_style = { fg = "#6c7086" }
+inactive_current_style = { fg = "#a6adc8", bg = "#313244" }
+match_style = { fg = "#f38ba8", modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "#a6e3a1", modifier = "BOLD" }
+
+[header.style]
+fg = "#cba6f7"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#1e1e2e"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#45475a"
+padding = [2, 0]
+style.bg = "#1e1e2e"
+
+[footer.style]
+fg = "#6c7086"

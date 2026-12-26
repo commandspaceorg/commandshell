@@ -1,0 +1,6 @@
+# Default main view, seeded when <local_dir>/main/commandshell.toml is missing.
+
+[actions.echo]
+desc = "Echo arguments"
+cmd = "echo"
+opts = [">"]

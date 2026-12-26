@@ -1,0 +1,67 @@
+# High-contrast minimalist stark grayscale with native ANSI colors
+
+[ui.outer_frame]
+border_type = "Rounded"
+fg = "DarkGray"
+sides = "ALL"
+style.bg = "Black"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[query]
+prompt = "› "
+prompt_style = { fg = "White", modifier = "BOLD" }
+style = { fg = "White", bg = "Black" }
+
+[query.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[results.frame]
+sides = ""
+style.bg = "Black"
+
+[results]
+separator = "Empty"
+separator_style = { bg = "Black" }
+style = { fg = "Gray" }
+current_style = { fg = "Black", bg = "White", modifier = "BOLD" }
+inactive_style = { fg = "DarkGray" }
+inactive_current_style = { fg = "Black", bg = "Gray" }
+match_style = { modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "White", modifier = "BOLD" }
+
+[header.style]
+fg = "White"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[preview.frame]
+border_type = "Plain"
+fg = "DarkGray"
+sides = "LEFT"
+padding = [1, 0]
+style.bg = "Black"
+
+[footer.style]
+fg = "DarkGray"
+
+[preview_styles]
+header = { fg = "White", modifier = "BOLD" }
+rule = { fg = "DarkGray" }
+label = { fg = "Gray" }
+body = { fg = "Gray" }
+env_keys = { fg = "White" }
+actions_header = { fg = "White", modifier = "BOLD | UNDERLINED" }
+bullet = { fg = "White" }
+action_name = { fg = "White", modifier = "BOLD" }
+action_alias = { fg = "Gray", modifier = "ITALIC" }
+action_desc = { fg = "DarkGray" }

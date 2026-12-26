@@ -1,0 +1,28 @@
+desc = "Example module"
+alias = "ex"
+
+[envs]
+RUST_LOG = "info"
+
+[[modules]]
+mod = "foo"
+name = "foo-renamed"
+action = "echo"
+incl = true
+
+[[modules]]
+mod = "foo2"
+action = "echo"
+
+[[modules]]
+mod = "foo3"
+
+[actions.build]
+alias = "b"
+desc = "Run build"
+cmd = "cargo build"
+
+[actions.run]
+alias = "r"
+desc = "Run app"
+cmd = "cargo run"

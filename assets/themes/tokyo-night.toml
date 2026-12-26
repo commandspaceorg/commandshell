@@ -1,0 +1,51 @@
+# Tokyo neon night with cyan and purple
+
+[ui.outer_frame]
+style.bg = "#1a1b26"
+padding = 1
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#1a1b26"
+
+[query]
+prompt = "→ "
+prompt_style = { fg = "#bb9af7", modifier = "BOLD" }
+style = { fg = "#c0caf5", bg = "#1a1b26" }
+
+[query.frame]
+border_type = "LightDoubleDashed"
+sides = "BOTTOM"
+fg = "#bb9af7"
+style.bg = "#1a1b26"
+
+[results.frame]
+sides = ""
+style.bg = "#1a1b26"
+
+[results]
+style = { fg = "#c0caf5" }
+current_style = { fg = "#15161e", bg = "#7aa2f7", modifier = "BOLD" }
+inactive_style = { fg = "#565f89" }
+inactive_current_style = { fg = "#24283b", bg = "#7aa2f7" }
+match_style = { fg = "#ff9e64", modifier = "BOLD" }
+prefix_style = { fg = "#2ac3de", modifier = "BOLD" }
+
+[header.style]
+fg = "#7aa2f7"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#1a1b26"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#414868"
+padding = [1, 0]
+style.bg = "#1a1b26"
+
+[footer.style]
+fg = "#565f89"

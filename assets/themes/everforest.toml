@@ -1,0 +1,47 @@
+# Calm earthy forest green aesthetic
+
+[ui.frame]
+border_type = "Rounded"
+fg = "#4f585e"
+sides = "ALL"
+padding = [1, 0]
+style.bg = "#2d353b"
+
+[query]
+prompt = "🌲 "
+prompt_style = { fg = "#a7c080", modifier = "BOLD" }
+style = { fg = "#d3c6aa", bg = "#2d353b" }
+
+[query.frame]
+sides = ""
+style.bg = "#2d353b"
+
+[results.frame]
+sides = ""
+style.bg = "#2d353b"
+
+[results]
+style = { fg = "#d3c6aa" }
+current_style = { fg = "#a7c080", bg = "#374145", modifier = "BOLD" }
+inactive_style = { fg = "#7a8478" }
+inactive_current_style = { fg = "#d3c6aa", bg = "#374145" }
+match_style = { fg = "#dbbc7f", modifier = "BOLD" }
+prefix_style = { fg = "#e67e80", modifier = "BOLD" }
+
+[header.style]
+fg = "#a7c080"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#2d353b"
+
+[preview.frame]
+border_type = "Rounded"
+fg = "#4f585e"
+sides = "ALL"
+padding = [1, 0]
+style.bg = "#2d353b"
+
+[footer.style]
+fg = "#7a8478"

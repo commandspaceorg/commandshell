@@ -1,0 +1,45 @@
+# Dark launcher with vivid amber accent
+
+[ui.frame]
+sides = ""
+style.bg = "#1b1c20"
+
+[query]
+prompt = "  "
+prompt_style = { fg = "#ffc107", modifier = "BOLD" }
+style = { fg = "#ffffff", bg = "#23242a" }
+
+[query.frame]
+border_type = "Plain"
+fg = "#ffc107"
+sides = "BOTTOM"
+style.bg = "#23242a"
+
+[results.frame]
+sides = ""
+style.bg = "#1b1c20"
+
+[results]
+style = { fg = "#f0f0f5" }
+current_style = { fg = "#ffffff", bg = "#2d2a20", modifier = "BOLD" }
+inactive_style = { fg = "#888996" }
+inactive_current_style = { fg = "#ffc107", bg = "#2d2a20" }
+match_style = { fg = "#ffc107", modifier = "BOLD" }
+prefix_style = { fg = "#ffc107", modifier = "BOLD" }
+
+[header.style]
+fg = "#ffc107"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#1b1c20"
+
+[preview.frame]
+border_type = "Plain"
+fg = "#33343d"
+sides = "LEFT"
+style.bg = "#16171a"
+
+[footer.style]
+fg = "#888996"

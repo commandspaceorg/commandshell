@@ -1,0 +1,51 @@
+# Arctic frosty cool dark with frost blue accent
+
+[ui.outer_frame]
+padding = 1
+style.bg = "#3b4252"
+
+[ui.frame]
+sides = ""
+style.bg = "#3b4252"
+
+[query]
+prompt = "» "
+prompt_style = { fg = "#88c0d0", modifier = "ITALIC" }
+style = { fg = "#eceff4", bg = "#3b4252" }
+
+[query.frame]
+sides = ""
+style.bg = "#3b4252"
+
+[results.frame]
+border_type = "Plain"
+fg = "#4c566a"
+sides = "ALL"
+padding = [1, 0]
+style.bg = "#3b4252"
+
+[results]
+style = { fg = "#d8dee9", bg = "#3b4252" }
+current_style = { fg = "#eceff4", bg = "#434c5e", modifier = "BOLD" }
+inactive_style = { fg = "#4c566a" }
+inactive_current_style = { fg = "#d8dee9", bg = "#434c5e" }
+match_style = { fg = "#81a1c1", modifier = "BOLD" }
+prefix_style = { fg = "#a3be8c" }
+
+[header.style]
+fg = "#88c0d0"
+modifier = "ITALIC"
+
+[header.frame]
+sides = ""
+style.bg = "#3b4252"
+
+[preview.frame]
+border_type = "Plain"
+fg = "#4c566a"
+sides = "ALL"
+padding = [1, 0]
+style.bg = "#3b4252"
+
+[footer.style]
+fg = "#4c566a"

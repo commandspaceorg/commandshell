@@ -1,0 +1,81 @@
+[package]
+name = "commandshell"
+version = "0.1.0"
+edition = "2024"
+homepage = "https://github.com/commandspaceorg/commandshell"
+license = "AGPL-3.0-only"
+repository = "https://github.com/commandspaceorg/commandshell"
+description = "Fast, extensible terminal command launcher"
+
+[dependencies]
+cli_boilerplate_automation = { version = "0", features = ["serde", "bring", "dirs"] }
+matchmaker-lib = { version = "0.*", features = ["partial", "bracketed-paste"] }
+matchmaker-markdown = "0.*"
+matchmaker-partial = "0.*"
+matchmaker-partial-macros = "0.*"
+
+# core
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+env_logger = "0.11"
+indexmap = { version = "2", features = ["serde"] }
+log = "0.4"
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+strum = { version = "0.28", features = ["strum_macros"] }
+strum_macros = "0.28"
+thiserror = "2"
+tokio = "1"
+toml = { version = "1", features = ["serde"] }
+
+# network / archives / hashing
+base64 = "0.22"
+sha2 = "0.11"
+ureq = "3"
+zip = { version = "9", default-features = false }
+
+# system
+sysinfo = "0.40"
+tempfile = "3"
+which = "8"
+
+# ui
+cliclack = "0.5"
+# Pinned to cliclack's own `console` so the custom prompt theme styles match.
+console = "0.16"
+minus = { package = "matchmaker-minus", version = "5.*", features = ["static_output", "search"] }
+ratatui = "0.30"
+
+# parsing          = { version = "2.0.1", features = [ "serde" ] }
+arrayvec = "0.7"
+bitflags = { version = "2", features = ["serde"] }
+hypher = { version = "0.1", default-features = false }
+iddqd = { version = "0.5", features = ["serde"] }
+shlex = "2"
+toml_edit = "0.25"
+
+[dev-dependencies]
+insta = { version = "1", features = ["yaml"] }
+
+[build-dependencies]
+clap = { version = "4", features = ["derive"] }
+clap_complete = "4"
+
+[features]
+default = ["bg", "english"]
+bg = []
+english = ["hypher/english"]
+
+[lints.clippy]
+new_without_default = "allow"
+collapsible_if = "allow"
+single_match = "allow"
+uninlined_format_args = "allow"
+too_many_arguments = "allow"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+codegen-units = 1
+lto = "fat"

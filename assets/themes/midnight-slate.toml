@@ -1,0 +1,70 @@
+# Deep twilight slate with lavender tones and cool blue accent
+
+[ui.outer_frame]
+border_type = "Rounded"
+fg = "#333643"
+sides = "ALL"
+style.bg = "#1d1e28"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#1d1e28"
+
+[query]
+prompt = "› "
+prompt_style = { fg = "#7aa2f7", modifier = "BOLD" }
+style = { fg = "#ffffff", bg = "#14151c" }
+
+[query.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#14151c"
+
+[results.frame]
+sides = ""
+style.bg = "#1d1e28"
+
+[results]
+separator = "Empty"
+separator_style = { bg = "#1d1e28" }
+style = { fg = "#9496a7" }
+current_style = { fg = "#ffffff", bg = "#262732", modifier = "BOLD" }
+inactive_style = { fg = "#545562" }
+inactive_current_style = { fg = "#7aa2f7", bg = "#262732" }
+match_style = { fg = "#7aa2f7", modifier = "BOLD" }
+prefix_style = { fg = "#7aa2f7", modifier = "BOLD" }
+
+[header]
+content = " "
+
+[header.style]
+fg = "#7aa2f7"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#1d1e28"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#333643"
+padding = [1, 0]
+style.bg = "#1d1e28"
+
+[footer.style]
+fg = "#545562"
+
+[preview_styles]
+header = { fg = "#7aa2f7", modifier = "BOLD" }
+rule = { fg = "#333643" }
+label = { fg = "#7aa2f7" }
+body = { fg = "#9496a7" }
+env_keys = { fg = "#bb9af7" }
+actions_header = { fg = "#ffffff", modifier = "BOLD" }
+bullet = { fg = "#7aa2f7" }
+action_name = { fg = "#ffffff", modifier = "BOLD" }
+action_alias = { fg = "#bb9af7", modifier = "ITALIC" }
+action_desc = { fg = "#545562" }

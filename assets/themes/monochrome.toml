@@ -1,0 +1,44 @@
+# High-contrast minimalist stark grayscale
+
+[ui.frame]
+sides = ""
+style.bg = "#000000"
+
+[query]
+prompt = ""
+prompt_style = { fg = "#ffffff", modifier = "BOLD" }
+style = { fg = "#ffffff", bg = "#111111" }
+
+[query.frame]
+sides = ""
+style.bg = "#111111"
+
+[results.frame]
+sides = ""
+style.bg = "#000000"
+
+[results]
+style = { fg = "#8a8a8a" }
+current_style = { fg = "#ffffff", bg = "#262626", modifier = "BOLD" }
+inactive_style = { fg = "#555555" }
+inactive_current_style = { fg = "#cccccc", bg = "#262626" }
+match_style = { fg = "#ffffff", modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "#ffffff", modifier = "BOLD" }
+
+[header.style]
+fg = "#ffffff"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#000000"
+
+[preview.frame]
+border_type = "Plain"
+fg = "#333333"
+sides = "LEFT"
+style.bg = "#080808"
+padding = [0, 1]
+
+[footer.style]
+fg = "#666666"

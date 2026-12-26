@@ -1,0 +1,69 @@
+# Retro dual-pane DOS blue console with double white borders
+
+[ui.outer_frame]
+border_type = "Double"
+sides = "ALL"
+fg = "White"
+style.bg = "Blue"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Blue"
+
+[query]
+prompt = "C:\\> "
+prompt_style = { fg = "LightYellow", modifier = "BOLD" }
+style = { fg = "White", bg = "Blue" }
+
+[query.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "White"
+style.bg = "Blue"
+
+[results.frame]
+sides = ""
+style.bg = "Blue"
+
+[results]
+separator = "Empty"
+separator_style = { bg = "Blue" }
+style = { fg = "White" }
+current_style = { fg = "Black", bg = "Cyan", modifier = "BOLD" }
+inactive_style = { fg = "LightBlue" }
+inactive_current_style = { fg = "Black", bg = "Cyan" }
+match_style = { modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "LightYellow", modifier = "BOLD" }
+
+[header.style]
+fg = "LightYellow"
+modifier = "BOLD"
+
+[header.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "White"
+style.bg = "Blue"
+
+[preview.frame]
+border_type = "Double"
+sides = "LEFT"
+fg = "White"
+padding = [1, 0]
+style.bg = "Blue"
+
+[footer.style]
+fg = "LightBlue"
+
+[preview_styles]
+header = { fg = "LightYellow", modifier = "BOLD" }
+rule = { fg = "White" }
+label = { fg = "Cyan", modifier = "DIM" }
+body = { fg = "White" }
+env_keys = { fg = "LightMagenta" }
+actions_header = { fg = "White", modifier = "BOLD" }
+bullet = { fg = "LightYellow" }
+action_name = { fg = "White", modifier = "BOLD" }
+action_alias = { fg = "Cyan", modifier = "ITALIC" }
+action_desc = { fg = "LightBlue" }

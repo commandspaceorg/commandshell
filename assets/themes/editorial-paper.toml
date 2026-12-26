@@ -1,0 +1,61 @@
+# Warm print parchment with terracotta rule
+
+[ui.frame]
+sides = ""
+padding = 1
+style.bg = "#fbf7ee"
+
+[query]
+prompt = "¶ "
+prompt_style = { fg = "#c05634", modifier = "BOLD" }
+style = { fg = "#24201e", bg = "#f3eee0" }
+
+[query.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "#c05634"
+style.bg = "#f3eee0"
+
+[results.frame]
+sides = ""
+style.bg = "#fbf7ee"
+
+[results]
+separator = "Light"
+separator_style = { fg = "#ded6c8" }
+style = { fg = "#24201e" }
+current_style = { fg = "#24201e", bg = "#e8dfcc", modifier = "BOLD" }
+inactive_style = { fg = "#756e66" }
+inactive_current_style = { fg = "#24201e", bg = "#e6dfcd" }
+match_style = { fg = "#c05634", modifier = "BOLD" }
+prefix_style = { fg = "#4c6a49", modifier = "BOLD" }
+
+[header.style]
+fg = "#c05634"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#fbf7ee"
+
+[preview.frame]
+border_type = "Plain"
+padding = [1, 1]
+fg = "#dcd6c8"
+sides = "LEFT"
+style.bg = "#f3eee0"
+
+[footer.style]
+fg = "#8b8478"
+
+[preview_styles]
+header = { fg = "#0a5ca6", modifier = "BOLD" }
+rule = { fg = "#ded6c8" }
+label = { fg = "#995500" }
+body = { fg = "#24201e" }
+env_keys = { fg = "#801f8a" }
+actions_header = { fg = "#24201e", modifier = "BOLD | UNDERLINED" }
+bullet = { fg = "#c05634" }
+action_name = { fg = "#24201e", modifier = "BOLD" }
+action_alias = { fg = "#1d6f8a", modifier = "ITALIC" }
+action_desc = { fg = "#756e66" }

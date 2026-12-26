@@ -1,0 +1,67 @@
+# Deep matte charcoal with warm terracotta border and bone pill accent
+
+[ui.outer_frame]
+border_type = "Rounded"
+fg = "#dc7d5e"
+sides = "ALL"
+style.bg = "#151515"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#151515"
+
+[query]
+prompt = "› "
+prompt_style = { fg = "#dc7d5e", modifier = "BOLD" }
+style = { fg = "#c3c2b9", bg = "#1c1c1c" }
+
+[query.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#1c1c1c"
+
+[results.frame]
+sides = ""
+style.bg = "#151515"
+
+[results]
+separator = "Empty"
+separator_style = { bg = "#151515" }
+style = { fg = "#a5a89e" }
+current_style = { fg = "#151515", bg = "#c3c2b9", modifier = "BOLD" }
+inactive_style = { fg = "#7f8079" }
+inactive_current_style = { fg = "#151515", bg = "#8e8d85" }
+match_style = { fg = "#dc7d5e", modifier = "BOLD" }
+prefix_style = { fg = "#dc7d5e", modifier = "BOLD" }
+
+[header.style]
+fg = "#dc7d5e"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#151515"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#2c221f"
+padding = [1, 0]
+style.bg = "#151515"
+
+[footer.style]
+fg = "#7f8079"
+
+[preview_styles]
+header = { fg = "#dc7d5e", modifier = "BOLD" }
+rule = { fg = "#2c221f" }
+label = { fg = "#dc7d5e" }
+body = { fg = "#a5a89e" }
+env_keys = { fg = "#d4a373" }
+actions_header = { fg = "#c3c2b9", modifier = "BOLD" }
+bullet = { fg = "#dc7d5e" }
+action_name = { fg = "#c3c2b9", modifier = "BOLD" }
+action_alias = { fg = "#d4a373", modifier = "ITALIC" }
+action_desc = { fg = "#7f8079" }

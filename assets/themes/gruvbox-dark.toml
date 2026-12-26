@@ -1,0 +1,56 @@
+# Warm retro groove with bright yellow accent
+
+[ui.frame]
+sides = ""
+style.bg = "#282828"
+
+[ui.outer_frame]
+padding = [2, 1]
+style.bg = "#282828"
+
+[query]
+prompt = ":: "
+prompt_style = { fg = "#fe8019", modifier = "BOLD" }
+style = { fg = "#ebdbb2", bg = "#282828" }
+
+[query.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "#665c54"
+style.bg = "#282828"
+
+[results.frame]
+border_type = "Double"
+fg = "#665c54"
+sides = "TOP | BOTTOM"
+padding = [1, 0]
+style.bg = "#282828"
+
+[results]
+separator = "Light"
+separator_style = { fg = "#504945" }
+style = { fg = "#ebdbb2" }
+current_style = { fg = "#fbf1c7", bg = "#3c3836", modifier = "BOLD" }
+inactive_style = { fg = "#7c6f64" }
+inactive_current_style = { fg = "#a89984", bg = "#3c3836" }
+match_style = { fg = "#fabd2f", modifier = "BOLD" }
+prefix_style = { fg = "#b8bb26", modifier = "BOLD" }
+
+[header.style]
+fg = "#fe8019"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#282828"
+
+[preview.frame]
+border_type = "Double"
+fg = "#665c54"
+sides = "BOTTOM"
+padding = [1, 0]
+style.bg = "#282828"
+
+[footer.style]
+fg = "#7c6f64"

@@ -1,0 +1,67 @@
+# Vampire dark with cyan and pink highlights
+
+[ui.outer_frame]
+border_type = "Thick"
+fg = "#6272a4"
+sides = "ALL"
+style.bg = "#282a36"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#282a36"
+
+[query]
+prompt = "› "
+prompt_style = { fg = "#ff79c6", modifier = "BOLD" }
+style = { fg = "#f8f8f2", bg = "#21222c" }
+
+[query.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#21222c"
+
+[results.frame]
+sides = ""
+style.bg = "#282a36"
+
+[results]
+separator = "Empty"
+separator_style = { bg = "#282a36" }
+style = { fg = "#f8f8f2" }
+current_style = { fg = "#f8f8f2", bg = "#44475a", modifier = "BOLD" }
+inactive_style = { fg = "#6272a4" }
+inactive_current_style = { fg = "#bd93f9", bg = "#44475a" }
+match_style = { fg = "#50fa7b", modifier = "BOLD" }
+prefix_style = { fg = "#bd93f9", modifier = "BOLD" }
+
+[header.style]
+fg = "#bd93f9"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "#282a36"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#44475a"
+padding = [1, 0]
+style.bg = "#282a36"
+
+[footer.style]
+fg = "#6272a4"
+
+[preview_styles]
+header = { fg = "#bd93f9", modifier = "BOLD" }
+rule = { fg = "#44475a" }
+label = { fg = "#ff79c6" }
+body = { fg = "#f8f8f2" }
+env_keys = { fg = "#8be9fd" }
+actions_header = { fg = "#f8f8f2", modifier = "BOLD" }
+bullet = { fg = "#50fa7b" }
+action_name = { fg = "#f8f8f2", modifier = "BOLD" }
+action_alias = { fg = "#8be9fd", modifier = "ITALIC" }
+action_desc = { fg = "#6272a4" }

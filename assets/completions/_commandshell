@@ -1,0 +1,298 @@
+#compdef commandshell
+
+autoload -U is-at-least
+
+_commandshell() {
+    typeset -A opt_args
+    typeset -a _arguments_options
+    local ret=1
+
+    if is-at-least 5.2; then
+        _arguments_options=(-s -S -C)
+    else
+        _arguments_options=(-s -C)
+    fi
+
+    local context curcontext="$curcontext" state line
+    _arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'-V[Print version]' \
+'--version[Print version]' \
+":: :_commandshell_commands" \
+"*::: :->commandshell" \
+&& ret=0
+    case $state in
+    (commandshell)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:commandshell-command-$line[1]:"
+        case $line[1] in
+            (build)
+_arguments "${_arguments_options[@]}" : \
+'*-m+[Additional path to scan for views (a view dir or directory tree); may be repeated]:PATH:_files' \
+'*--view=[Additional path to scan for views (a view dir or directory tree); may be repeated]:PATH:_files' \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'(--no-scan)--no-apply[Scan and write the compiled cache without applying it]' \
+'--no-scan[Apply the existing compiled cache without rescanning]' \
+'--dry[Preview generated output without writing files]' \
+'--save-envs[Persist resolved environment values into the cache]' \
+'--allow-overrides[Allow duplicate action declarations (last one wins) instead of erroring]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(run)
+_arguments "${_arguments_options[@]}" : \
+'*--tags=[Only show actions carrying a matching tag (replaces \`\[run\] default_tags\`)]:TAGS:_default' \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'-r[]' \
+'--rescan[]' \
+'--print[Print the selected action instead of running it]' \
+'--all[Include hidden/private views and actions]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':view -- View to open (`actions`, `views`, and `themes` are special):_default' \
+&& ret=0
+;;
+(init)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(list)
+_arguments "${_arguments_options[@]}" : \
+'*--tags=[Only list actions carrying a matching tag]:TAGS:_default' \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--local[]' \
+'--remote[]' \
+'--json[Print the installed views as JSON]' \
+'--all[Include hidden/private views and actions]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(download)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--json[Print the action check report as JSON without installing]' \
+'-y[Install without prompting (warns on unmet conditions or missing dependencies)]' \
+'--yes[Install without prompting (warns on unmet conditions or missing dependencies)]' \
+'--refresh[Bypass the local registry cache when resolving a catalog ID]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id -- Catalog action ID (e.g. `git-branch-clean`):_default' \
+&& ret=0
+;;
+(registry)
+_arguments "${_arguments_options[@]}" : \
+'*--tags=[Only list catalog actions carrying a matching tag]:TAGS:_default' \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--refresh[Bypass ETag cache and re-fetch \`index.json\`]' \
+'--all[Include actions whose host conditions do not match this machine]' \
+'--json[Print the catalog index as JSON]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(remove)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--prune[Remove dangling \`\[\[include\]\] view = "remote"\` references from local view configs]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+':id -- Installed remote action ID to remove:_default' \
+&& ret=0
+;;
+(update)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'-y[Apply updates without prompting]' \
+'--yes[Apply updates without prompting]' \
+'--refresh[Bypass ETag cache when fetching the catalog]' \
+'--prune[Remove dangling \`\[\[include\]\] view = "remote"\` references to missing actions from local view configs]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::id -- Specific remote action ID to update (updates all official actions if omitted):_default' \
+&& ret=0
+;;
+(publish)
+_arguments "${_arguments_options[@]}" : \
+'*--against=[Baseline \`action.toml\`, action folder, actions root, or \`index.json\` to check against; may be repeated]:PATH:_files' \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--pr[Open a pull request against commandspaceorg/actions after validation]' \
+'--refresh[Bypass ETag cache and fetch the live registry index for version comparison]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+'::path -- Path to an action folder or `action.toml` file:_files' \
+&& ret=0
+;;
+(doctor)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--json[Print the diagnostic report as JSON]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(config)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+":: :_commandshell__subcmd__config_commands" \
+"*::: :->config" \
+&& ret=0
+
+    case $state in
+    (config)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:commandshell-config-command-$line[1]:"
+        case $line[1] in
+            (paths)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'--json[Print the resolved configuration paths and defaults as JSON]' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+(dump)
+_arguments "${_arguments_options[@]}" : \
+'--shell=[Shell to generate artifacts for and run actions in (defaults to \`default_shell\`, then \`\$SHELL\`)]:SHELL:(zsh bash fish posix)' \
+'*-v[]' \
+'*-q[]' \
+'-h[Print help]' \
+'--help[Print help]' \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+}
+
+(( $+functions[_commandshell_commands] )) ||
+_commandshell_commands() {
+    local commands; commands=(
+'build:Scan views and apply the resulting configuration' \
+'run:Launch a view (select from actions)' \
+'init:Source this for shell initialization' \
+'list:Display the currently compiled configuration' \
+'download:Download a remote action by catalog ID' \
+'registry:Browse or refresh the official action registry catalog' \
+'remove:Remove an installed remote action' \
+'update:Update one or all installed remote actions' \
+'publish:Check an action manifest for publishing' \
+'doctor:Check host compatibility and dependencies for installed remote actions' \
+'config:Inspect or dump the current configuration' \
+    )
+    _describe -t commands 'commandshell commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__build_commands] )) ||
+_commandshell__subcmd__build_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell build commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__config_commands] )) ||
+_commandshell__subcmd__config_commands() {
+    local commands; commands=(
+'paths:Show resolved configuration paths' \
+'dump:Write missing default config files (TTY) or print resolved config.toml (piped)' \
+    )
+    _describe -t commands 'commandshell config commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__config__subcmd__dump_commands] )) ||
+_commandshell__subcmd__config__subcmd__dump_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell config dump commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__config__subcmd__paths_commands] )) ||
+_commandshell__subcmd__config__subcmd__paths_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell config paths commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__doctor_commands] )) ||
+_commandshell__subcmd__doctor_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell doctor commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__download_commands] )) ||
+_commandshell__subcmd__download_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell download commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__init_commands] )) ||
+_commandshell__subcmd__init_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell init commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__list_commands] )) ||
+_commandshell__subcmd__list_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell list commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__publish_commands] )) ||
+_commandshell__subcmd__publish_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell publish commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__registry_commands] )) ||
+_commandshell__subcmd__registry_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell registry commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__remove_commands] )) ||
+_commandshell__subcmd__remove_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell remove commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__run_commands] )) ||
+_commandshell__subcmd__run_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell run commands' commands "$@"
+}
+(( $+functions[_commandshell__subcmd__update_commands] )) ||
+_commandshell__subcmd__update_commands() {
+    local commands; commands=()
+    _describe -t commands 'commandshell update commands' commands "$@"
+}
+
+if [ "$funcstack[1]" = "_commandshell" ]; then
+    _commandshell "$@"
+else
+    compdef _commandshell commandshell
+fi

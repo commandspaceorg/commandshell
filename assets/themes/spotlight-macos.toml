@@ -1,0 +1,46 @@
+# Apple Spotlight floating panel with blue
+
+[ui.frame]
+sides = ""
+style.bg = "#1e2029"
+padding = [2, 0]
+
+[query]
+prompt = "⌕ " # ⚲  ⌕
+prompt_style = { fg = "Gray" }
+style = { fg = "#ffffff", bg = "#272935" }
+
+[query.frame]
+sides = ""
+style.bg = "#272935"
+
+[results.frame]
+sides = ""
+style.bg = "#1e2029"
+
+[results]
+style = { fg = "#f5f5f7" }
+current_style = { fg = "#ffffff", bg = "#243552", modifier = "BOLD" }
+inactive_style = { fg = "#86868b" }
+inactive_current_style = { fg = "#99a1b3", bg = "#243552" }
+match_style = { fg = "#5ac8fa", modifier = "BOLD" }
+prefix_style = { fg = "#0a84ff", modifier = "BOLD" }
+
+[header.style]
+fg = "#0a84ff"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#1e2029"
+padding = [1, 0, 0, 0]
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "#3a3c4a"
+style.bg = "#181a22"
+padding = 1
+
+[footer.style]
+fg = "#86868b"

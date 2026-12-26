@@ -1,0 +1,69 @@
+# Cyber green VT220 phosphor terminal with dashed gridlines
+
+[ui.outer_frame]
+border_type = "Thick"
+sides = "TOP | BOTTOM"
+fg = "Green"
+style.bg = "Black"
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Black"
+
+[query]
+prompt = "λ "
+prompt_style = { fg = "LightGreen", modifier = "BOLD" }
+style = { fg = "LightGreen", bg = "Black" }
+
+[query.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "Green"
+style.bg = "Black"
+
+[results.frame]
+sides = ""
+style.bg = "Black"
+
+[results]
+separator = "Dashed"
+separator_style = { fg = "Green" }
+style = { fg = "Green" }
+current_style = { fg = "Black", bg = "Green", modifier = "BOLD" }
+inactive_style = { fg = "DarkGray" }
+inactive_current_style = { fg = "Black", bg = "DarkGray" }
+match_style = { modifier = "BOLD | UNDERLINED" }
+prefix_style = { fg = "LightGreen", modifier = "BOLD" }
+
+[header.style]
+fg = "LightGreen"
+modifier = "BOLD"
+
+[header.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "Green"
+style.bg = "Black"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "Green"
+padding = [1, 0]
+style.bg = "Black"
+
+[footer.style]
+fg = "DarkGray"
+
+[preview_styles]
+header = { fg = "LightGreen", modifier = "BOLD" }
+rule = { fg = "Green" }
+label = { fg = "LightGreen" }
+body = { fg = "Green" }
+env_keys = { fg = "LightCyan" }
+actions_header = { fg = "White", modifier = "BOLD" }
+bullet = { fg = "LightGreen" }
+action_name = { fg = "White", modifier = "BOLD" }
+action_alias = { fg = "LightCyan", modifier = "ITALIC" }
+action_desc = { fg = "DarkGray" }

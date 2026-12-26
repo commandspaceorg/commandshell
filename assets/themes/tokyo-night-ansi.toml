@@ -1,0 +1,51 @@
+# Tokyo Night (ANSI palette — mirrors tokyo-night using terminal colors)
+
+[ui.outer_frame]
+style.bg = "Reset"
+padding = 1
+
+[ui.frame]
+sides = ""
+padding = [1, 0]
+style.bg = "Reset"
+
+[query]
+prompt = "→ "
+prompt_style = { fg = "Magenta", modifier = "BOLD" }
+style = { fg = "White", bg = "Reset" }
+
+[query.frame]
+border_type = "LightDoubleDashed"
+sides = "BOTTOM"
+fg = "Magenta"
+style.bg = "Reset"
+
+[results.frame]
+sides = ""
+style.bg = "Reset"
+
+[results]
+style = { fg = "White" }
+current_style = { fg = "Black", bg = "Blue", modifier = "BOLD" }
+inactive_style = { fg = "DarkGray" }
+inactive_current_style = { fg = "Black", bg = "Blue" }
+match_style = { fg = "LightYellow", modifier = "BOLD" }
+prefix_style = { fg = "Cyan", modifier = "BOLD" }
+
+[header.style]
+fg = "Blue"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "Reset"
+
+[preview.frame]
+border_type = "Plain"
+sides = "LEFT"
+fg = "DarkGray"
+padding = [1, 0]
+style.bg = "Reset"
+
+[footer.style]
+fg = "DarkGray"

@@ -1,0 +1,56 @@
+# Crisp light launcher with coral red accent
+
+[ui.frame]
+border_type = "Rounded"
+fg = "#e4e4e7"
+style.bg = "#fcfcfd"
+
+[query]
+prompt = "  "
+prompt_style = { fg = "#e11d48" }
+style = { fg = "#09090b", bg = "#f4f4f5" }
+
+[query.frame]
+sides = ""
+style.bg = "#f4f4f5"
+
+[results.frame]
+sides = ""
+style.bg = "#fcfcfd"
+
+[results]
+style = { fg = "#27272a" }
+current_style = { fg = "#09090b", bg = "#e4e4e7", modifier = "BOLD" }
+inactive_style = { fg = "#a1a1aa" }
+inactive_current_style = { fg = "#e11d48", bg = "#e4e4e7" }
+match_style = { fg = "#e11d48", modifier = "BOLD" }
+prefix_style = { fg = "#2563eb", modifier = "BOLD" }
+
+[header.style]
+fg = "#e11d48"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#fcfcfd"
+
+[preview.frame]
+border_type = "Rounded"
+fg = "#e4e4e7"
+style.bg = "#f8f8fa"
+padding = [0, 1]
+
+[footer.style]
+fg = "#71717a"
+
+[preview_styles]
+header = { fg = "#0066cc", modifier = "BOLD" }
+rule = { fg = "#e4e4e7" }
+label = { fg = "#d97706" }
+body = { fg = "#09090b" }
+env_keys = { fg = "#9333ea" }
+actions_header = { fg = "#09090b", modifier = "BOLD | UNDERLINED" }
+bullet = { fg = "#e11d48" }
+action_name = { fg = "#09090b", modifier = "BOLD" }
+action_alias = { fg = "#2563eb", modifier = "ITALIC" }
+action_desc = { fg = "#71717a" }

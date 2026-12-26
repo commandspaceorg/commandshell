@@ -1,0 +1,45 @@
+# Electric fuchsia on deep dark surface
+
+[ui.frame]
+border_type = "Rounded"
+fg = "#ec4899"
+style.bg = "#101117"
+
+[query]
+prompt = "⚡ "
+prompt_style = { fg = "#f43f5e", modifier = "BOLD" }
+style = { fg = "#fdf2f8" }
+
+[query.frame]
+border_type = "Plain"
+sides = "BOTTOM"
+fg = "#ec4899"
+style.bg = "#101117"
+
+[results.frame]
+sides = ""
+style.bg = "#101117"
+
+[results]
+style = { fg = "#fbcfe8" }
+current_style = { fg = "#fdf2f8", bg = "#291528", modifier = "BOLD" }
+inactive_style = { fg = "#831843" }
+inactive_current_style = { fg = "#ec4899", bg = "#291528" }
+match_style = { fg = "#f43f5e", modifier = "BOLD" }
+prefix_style = { fg = "#c084fc", modifier = "BOLD" }
+
+[header.style]
+fg = "#ec4899"
+modifier = "BOLD"
+
+[header.frame]
+sides = ""
+style.bg = "#101117"
+
+[preview.frame]
+border_type = "Rounded"
+fg = "#be185d"
+style.bg = "#0c0d12"
+
+[footer.style]
+fg = "#9d174d"

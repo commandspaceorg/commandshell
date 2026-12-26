@@ -1,0 +1,70 @@
+[preview]
+show = false
+wrap = true
+
+[[preview.layout]]
+side = "right"
+percentage = 50
+min = 40
+max = 120
+
+[preview.frame]
+border_type = "Plain"
+fg = "DarkGray"
+
+[ui]
+reverse = false
+mouse_events = true
+
+[matcher]
+case_matching = "ignore"
+
+[misc]
+local_prefix = "@local"
+remote_prefix = "@remote"
+
+[results]
+row_connection = "Capped"
+right_align_last = false
+min_width = 15
+min_width_from_cols = true
+
+[status]
+show = false
+
+[toast]
+frame = { sides = "TOP", border_type = "plain", fg = "DarkGray" }
+
+[footer]
+row_connection = "Full"
+
+[overlay]
+frame = { type = "Rounded", fg = "DarkGray", padding = 1 }
+
+[menu]
+# Outer frame inherits [overlay].frame unless overridden.
+query_frame = { padding = [0, 0, 1, 0] }
+
+[input]
+separator = "·"
+
+[header]
+show = true
+match_indent = true
+row_connection = "Capped"
+wrap = false
+
+[preview_styles]
+header = { fg = "Blue", modifier = "BOLD" }
+rule = { fg = "DarkGray" }
+label = { fg = "Yellow" }
+body = {}
+env_keys = { fg = "Blue" }
+actions_header = { modifier = "BOLD" }
+bullet = { fg = "Yellow" }
+action_name = { fg = "White" }
+action_alias = { fg = "DarkGray", modifier = "ITALIC" }
+action_desc = {}
+opts = { fg = "Blue" }
+description = { modifier = "ITALIC" }
+source_path = { fg = "White", modifier = "ITALIC" }

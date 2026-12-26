@@ -1,0 +1,23 @@
+# Shell to run actions in and generate artifacts for; defaults to `$SHELL`.
+# default_shell = "zsh"
+# default_shell = { kind = "bash", path = "/opt/bash/bin/bash" }
+
+[run]
+default_tags = ["!key:*"]
+no_quit_with_background_tasks = true
+
+[execute]
+auto_keepalive = "time < 666ms"
+
+[postprocessors.alias]
+aliases = ["a"]
+claims_name = true
+zsh = ["alias {value}={fn:q}", "alias {value}={bin:q}", "alias {value}={cmd:q}"]
+bash = ["alias {value}={fn:q}", "alias {value}={bin:q}", "alias {value}={cmd:q}"]
+posix = ["alias {value}={fn:q}", "alias {value}={bin:q}", "alias {value}={cmd:q}"]
+fish = ["alias {value} {fn:q}", "alias {value} {bin:q}", "alias {value} {cmd:q}"]
+
+[postprocessors.key]
+zsh = { once = "zle -N {dialect_fn:q}", each = "bindkey {value:q} {dialect_fn:q}" }
+bash = 'bind -x "\"{value}\": {dialect_fn}"'
+fish = "bind {value} {dialect_fn:q}"

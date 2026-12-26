@@ -1,0 +1,3 @@
+- aliases
+- install plugin should emit structured json table:
+- migrate to newer version of matchmaker
