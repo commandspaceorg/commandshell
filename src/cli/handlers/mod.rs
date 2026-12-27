@@ -9,13 +9,16 @@ use cba::{
     bo::{dump_type, write_str},
     bog::BogOkExt,
     bs::create_dir,
-    ibog, prints,
+    ibog, prints, wbog,
 };
 use log::warn;
 
 use crate::{
     cli::config::cfg,
-    compile::views::{TomlViews, Views},
+    compile::{
+        Id,
+        views::{TomlViews, Views},
+    },
     errors::ScanReport,
     remote::{
         findings::{
@@ -307,17 +310,39 @@ pub fn handle_build(args: BuildArgs) -> Result<()> {
 #[tokio::main(flavor = "current_thread")]
 pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
     let dialect = resolved_dialect()?;
+    let cache_path = cfg().views_cache_path(dialect);
 
     if args.rescan {
         handle_build(BuildArgs::default())?;
-    };
+    } else if !cache_path.is_file() {
+        handle_build(BuildArgs {
+            no_apply: true,
+            ..Default::default()
+        })?;
+    }
 
-    let mut views = Views::load_cache(&cfg().views_cache_path(dialect))?;
+    let mut views = Views::load_cache(&cache_path)?;
+    if args.view == "main" && !args.rescan && views.get(&Id::new("main".into())).is_none() {
+        handle_build(BuildArgs {
+            no_apply: true,
+            ..Default::default()
+        })?;
+        views = Views::load_cache(&cache_path)?;
+    }
+
     views.retain_tagged(&tags::build_filter(
         cfg().run.patterns(&args.tags),
         &cfg().postprocessors,
     ));
     let mut views = RunViews::from_views(views, args.all);
+    let unapplied = views.unapplied_actions(dialect);
+    if !unapplied.is_empty() {
+        wbog!(
+            "{} action(s) require `commandshell build` to link/generate before running: {}",
+            unapplied.len(),
+            unapplied.join(", ")
+        );
+    }
     let mm_cfg = get_mm_cfg(&crate::cli::paths::mm_cfg_path());
 
     // Reserved views (`actions`, `views`, and `remote` are dispatched directly by `start`).
@@ -344,6 +369,12 @@ pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
 /// Handle the list command
 pub fn handle_list(_cli: CliOpts, args: ListArgs) -> Result<()> {
     let dialect = resolved_dialect()?;
+    if !args.json && !cfg().views_cache_path(dialect).is_file() {
+        handle_build(BuildArgs {
+            no_apply: true,
+            ..Default::default()
+        })?;
+    }
     let mut views = list::load_listed_views(dialect, args.json)?;
     views.retain_tagged(&tags::build_filter(&args.tags, &cfg().postprocessors));
 

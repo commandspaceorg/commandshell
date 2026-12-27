@@ -18,6 +18,7 @@ use crate::{
     errors::is_allowed::VIEW_SEP,
     preview::HelpSource,
     run::globals::GLOBAL,
+    shell::Dialect,
 };
 
 #[derive(Debug, PartialEq, Eq, Clone)]
@@ -307,6 +308,42 @@ impl RunViews {
                     && (m.id == "main" || m.displayed_actions().next().is_some())
             })
             .map(RunItem::new_all_view)
+    }
+
+    /// Actions whose execution depends on generated/linked artifacts that do not exist yet.
+    pub fn unapplied_actions(&self, dialect: Dialect) -> Vec<String> {
+        let mut source_missing = None;
+        let link_dir = cfg().link_dir();
+        let libexec_dir = cfg().libexec_dir();
+        let mut names = Vec::new();
+        for view in self.iter() {
+            let base_dir = if view.id == REMOTE_VIEW_ID {
+                &libexec_dir
+            } else {
+                &link_dir
+            };
+            for item in view.actions.iter() {
+                let RunKind::Cmd(cmd) = &item.kind else {
+                    continue;
+                };
+                let missing = match &cmd.source {
+                    StoredPath::Bin(_) if cmd.opts.contains(&ActionOpt::RW) => {
+                        !base_dir.join(cmd.bin_name(&item.name, view)).exists()
+                    }
+                    StoredPath::Source(_) if matches!(cmd.variant, Variant::None) => {
+                        *source_missing
+                            .get_or_insert_with(|| !cfg().generated_source(dialect).is_file())
+                    }
+                    _ => false,
+                };
+                if missing {
+                    names.push(cmd.bin_name(&item.name, view));
+                }
+            }
+        }
+        names.sort();
+        names.dedup();
+        names
     }
 }
 
