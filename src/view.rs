@@ -311,7 +311,7 @@ impl RunViews {
     }
 
     /// Actions whose execution depends on generated/linked artifacts that do not exist yet.
-    pub fn unapplied_actions(&self, dialect: Dialect) -> Vec<String> {
+    pub fn unapplied_actions(&self, dialect: Option<Dialect>) -> Vec<String> {
         let mut source_missing = None;
         let link_dir = cfg().link_dir();
         let libexec_dir = cfg().libexec_dir();
@@ -331,8 +331,10 @@ impl RunViews {
                         !base_dir.join(cmd.bin_name(&item.name, view)).exists()
                     }
                     StoredPath::Source(_) if matches!(cmd.variant, Variant::None) => {
-                        *source_missing
-                            .get_or_insert_with(|| !cfg().generated_source(dialect).is_file())
+                        dialect.is_some_and(|dialect| {
+                            *source_missing
+                                .get_or_insert_with(|| !cfg().generated_source(dialect).is_file())
+                        })
                     }
                     _ => false,
                 };

@@ -4,13 +4,14 @@ use anyhow::{Result, bail};
 
 use crate::{
     cli::config::cfg, compile::views::Views, errors::ScanReport, remote::manifest::RemoteManifest,
-    scan::collect_views_into, shell::Dialect,
+    scan::collect_views_into, shell::ShellKind,
 };
 
 /// The compiled views, falling back to scanning when nothing has been compiled yet.
-pub(super) fn load_listed_views(dialect: Dialect, allow_fallback: bool) -> Result<Views> {
-    if !allow_fallback || cfg().views_cache_path(dialect).is_file() {
-        let mut views = Views::load_cache(&cfg().views_cache_path(dialect))?;
+pub(super) fn load_listed_views(kind: ShellKind, allow_fallback: bool) -> Result<Views> {
+    let cache_path = cfg().views_cache_path_for(kind);
+    if !allow_fallback || cache_path.is_file() {
+        let mut views = Views::load_cache(&cache_path)?;
         if allow_fallback {
             let remote_manifest = RemoteManifest::load(&cfg().remote_manifest_path())?;
             let mut report = ScanReport::default();
@@ -28,7 +29,7 @@ pub(super) fn load_listed_views(dialect: Dialect, allow_fallback: bool) -> Resul
                 &cfg().local_dir,
                 &mut views,
                 &mut report,
-                dialect,
+                kind.dialect(),
                 &cfg().postprocessors,
                 false,
             );

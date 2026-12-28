@@ -222,7 +222,14 @@ pub fn resolve_action_postprocessors(
 }
 
 /// Logs one `warn!` per action and processor that has tags but no rule resolving in `dialect`.
-pub fn warn_unresolved_postprocessors(views: &Views, dialect: Dialect, procs: &PostprocessorMap) {
+pub fn warn_unresolved_postprocessors(
+    views: &Views,
+    dialect: Option<Dialect>,
+    procs: &PostprocessorMap,
+) {
+    let Some(dialect) = dialect else {
+        return;
+    };
     for view in views.iter() {
         for ac in view.actions.iter() {
             for (processor, outcome) in evaluate(view, ac, dialect, procs) {

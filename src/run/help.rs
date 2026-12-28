@@ -132,6 +132,7 @@ fn render_guide(keybinds: &str) -> String {
         &RenderOptions {
             width,
             wrap_prose: false,
+            ..Default::default()
         },
     );
     let mut out = doc.ansi.trim_end().to_string();

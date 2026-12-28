@@ -22,7 +22,12 @@ use crate::shell::Dialect;
 impl Views {
     /// Clear the link and libexec directories, then emit every view's binaries and
     /// rewritten sources for `dialect`. With `dry`, report the operations instead.
-    pub fn generate(&self, dialect: Dialect, cfg: &Config, dry: bool) -> Result<(), GenerateError> {
+    pub fn generate(
+        &self,
+        dialect: Option<Dialect>,
+        cfg: &Config,
+        dry: bool,
+    ) -> Result<(), GenerateError> {
         let dir = cfg.link_dir();
         if dry {
             let stdout = std::io::stdout();
@@ -30,7 +35,9 @@ impl Views {
             writeln!(writer, "> {}", collapse_tilde(&dir))?;
             for view in self.iter() {
                 view.write_bins(self, &dir, &mut writer, cfg, dry)?;
-                view.write_source(dialect, self, &mut writer, cfg, dry)?;
+                if let Some(dialect) = dialect {
+                    view.write_source(dialect, self, &mut writer, cfg, dry)?;
+                }
                 writeln!(writer)?;
             }
             return Ok(());
@@ -45,14 +52,21 @@ impl Views {
             return Err(GenerateError::ClearDirFailed(libexec));
         }
 
-        let source = cfg.generated_source(dialect);
-        let mut writer = File::create(&source)?;
-        dbog!("Writing sources to {source:?}");
+        if let Some(dialect) = dialect {
+            let source = cfg.generated_source(dialect);
+            let mut writer = File::create(&source)?;
+            dbog!("Writing sources to {source:?}");
 
-        for view in self.iter() {
-            view.write_bins(self, &dir, &mut writer, cfg, dry)?;
-            view.write_source(dialect, self, &mut writer, cfg, dry)?;
-            writeln!(writer)?;
+            for view in self.iter() {
+                view.write_bins(self, &dir, &mut writer, cfg, dry)?;
+                view.write_source(dialect, self, &mut writer, cfg, dry)?;
+                writeln!(writer)?;
+            }
+        } else {
+            let mut sink = std::io::sink();
+            for view in self.iter() {
+                view.write_bins(self, &dir, &mut sink, cfg, dry)?;
+            }
         }
 
         Ok(())
@@ -181,14 +195,14 @@ mod tests {
 
         for dialect in [Dialect::Zsh, Dialect::Bash, Dialect::Fish] {
             let (views, report) =
-                collect_views(&cfg.local_dir, dialect, &cfg.postprocessors, false);
+                collect_views(&cfg.local_dir, Some(dialect), &cfg.postprocessors, false);
             assert!(report.is_empty(), "{report}");
 
             let cache = cfg.views_cache_path(dialect);
             write(&cache, &toml::to_string(&views).unwrap());
 
             let cached: Views = toml::from_str(&std::fs::read_to_string(&cache).unwrap()).unwrap();
-            cached.generate(dialect, &cfg, false).unwrap();
+            cached.generate(Some(dialect), &cfg, false).unwrap();
         }
 
         let source = |dialect| std::fs::read_to_string(cfg.generated_source(dialect)).unwrap();

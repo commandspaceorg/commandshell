@@ -11,7 +11,7 @@ use super::serde::Program;
 use super::{BINARY_FULL, paths};
 use crate::errors::ConfigError;
 use crate::execute::keepalive::KeepaliveCondition;
-use crate::shell::{Dialect, Shell};
+use crate::shell::{Dialect, Shell, ShellKind};
 
 // -- CONSTANTS
 pub const VIEW_FILENAME: &str = "commandshell.toml";
@@ -128,9 +128,14 @@ impl Config {
         }
     }
 
+    /// The compiled views for `kind` (`<cache_dir>/views.<kind>`).
+    pub fn views_cache_path_for(&self, kind: ShellKind) -> PathBuf {
+        self.cache_dir.join(format!("views.{kind}"))
+    }
+
     /// The compiled views for `dialect` (`<cache_dir>/views.<d>`).
     pub fn views_cache_path(&self, dialect: Dialect) -> PathBuf {
-        self.cache_dir.join(format!("views.{dialect}"))
+        self.views_cache_path_for(dialect.shell())
     }
 
     /// Where all the final binaries are collected (added to `$PATH`).

@@ -63,7 +63,11 @@ where
     dfs(root, Vec::new(), &mut callback, false)
 }
 
-fn scan_dir(dir: &Path, dialect: Dialect, report: &mut ScanReport) -> (Vec<PathBuf>, Vec<PathBuf>) {
+fn scan_dir(
+    dir: &Path,
+    dialect: Option<Dialect>,
+    report: &mut ScanReport,
+) -> (Vec<PathBuf>, Vec<PathBuf>) {
     let mut execs = Vec::new();
     let mut sources = Vec::new();
 
@@ -76,7 +80,9 @@ fn scan_dir(dir: &Path, dialect: Dialect, report: &mut ScanReport) -> (Vec<PathB
         if path.is_file() {
             if is_executable(&path) {
                 execs.push(path.clone());
-            } else if source_target(&path).is_some_and(|target| target.scannable_for(dialect)) {
+            } else if dialect
+                .is_some_and(|d| source_target(&path).is_some_and(|target| target.scannable_for(d)))
+            {
                 sources.push(path.clone());
             }
         }
@@ -193,7 +199,7 @@ fn add_view(
     parents: &[String],
     views: &mut Views,
     report: &mut ScanReport,
-    dialect: Dialect,
+    dialect: Option<Dialect>,
     procs: &PostprocessorMap,
     allow_overrides: bool,
 ) -> Option<String> {
@@ -261,7 +267,7 @@ fn add_view(
 /// Scan `root` for views whose sources are generated for `dialect`.
 pub fn collect_views(
     root: &Path,
-    dialect: Dialect,
+    dialect: Option<Dialect>,
     procs: &PostprocessorMap,
     allow_overrides: bool,
 ) -> (Views, ScanReport) {
@@ -285,7 +291,7 @@ pub fn collect_views_into(
     root: &Path,
     views: &mut Views,
     report: &mut ScanReport,
-    dialect: Dialect,
+    dialect: Option<Dialect>,
     procs: &PostprocessorMap,
     allow_overrides: bool,
 ) {
@@ -302,7 +308,7 @@ pub fn collect_views_into(
     })
 }
 
-#[cfg(test)]
+#[cfg(all(test, unix))]
 mod tests {
     use super::*;
     use std::os::unix::fs::PermissionsExt;
@@ -368,7 +374,7 @@ mod tests {
         );
         write_exec(&dir2.join("bin2"), "#!/bin/sh\necho 2\n");
 
-        let (views, report) = collect_views(&root, Dialect::Zsh, &procs, false);
+        let (views, report) = collect_views(&root, Some(Dialect::Zsh), &procs, false);
         assert!(report.is_empty(), "{report}");
 
         let vis = |view: &str, action: &str| {
@@ -419,10 +425,10 @@ mod tests {
             "[actions.dup]\ndesc = \"from config 2\"\ncmd = \"echo cfg2\"\nopts = [\"h\"]\n",
         );
 
-        let (_, report) = collect_views(&root, Dialect::Zsh, &procs, false);
+        let (_, report) = collect_views(&root, Some(Dialect::Zsh), &procs, false);
         assert!(!report.is_empty());
 
-        let (views, report) = collect_views(&root, Dialect::Zsh, &procs, true);
+        let (views, report) = collect_views(&root, Some(Dialect::Zsh), &procs, true);
         assert!(report.is_empty(), "{report}");
 
         let dup = views

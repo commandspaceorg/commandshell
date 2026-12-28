@@ -8,7 +8,7 @@
 
 use std::io::IsTerminal;
 
-use cba::broc::TTY_HANDLE;
+use cba::broc::TTY_OUT;
 use minus::{LineNumbers, Pager, hooks::Hook};
 
 use crate::cli::config::PagerConfig;
@@ -28,7 +28,7 @@ pub fn page(cfg: &PagerConfig, text: &str) {
 
     let sink_set = if std::io::stderr().is_terminal() {
         pager.set_output_sink(std::io::stderr()).is_ok()
-    } else if let Some(tty) = TTY_HANDLE.as_ref().and_then(|tty| tty.try_clone().ok()) {
+    } else if let Some(tty) = TTY_OUT.as_ref().and_then(|tty| tty.try_clone().ok()) {
         pager.set_output_sink(tty).is_ok()
     } else {
         false

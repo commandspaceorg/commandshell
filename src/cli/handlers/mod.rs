@@ -35,7 +35,7 @@ use crate::{
     rewrite::warn_unresolved_postprocessors,
     run::{mm_config::get_mm_cfg, start},
     scan::{collect_views, collect_views_into},
-    shell::resolved_dialect,
+    shell::{resolved_dialect, resolved_kind},
     system::HOST_INFO,
     tags,
     view::RunViews,
@@ -188,7 +188,8 @@ pub fn handle_build(args: BuildArgs) -> Result<()> {
         bail!("--no-scan and --no-apply cannot be combined");
     }
 
-    let dialect = resolved_dialect()?;
+    let kind = resolved_kind()?;
+    let dialect = kind.dialect();
     if !args.no_scan {
         let remote_manifest = RemoteManifest::load(&cfg().remote_manifest_path())?;
 
@@ -285,7 +286,7 @@ pub fn handle_build(args: BuildArgs) -> Result<()> {
         }
 
         dump_type(
-            cfg().views_cache_path(dialect),
+            cfg().views_cache_path_for(kind),
             &TomlViews::new(views),
             toml::to_string,
         )
@@ -296,7 +297,7 @@ pub fn handle_build(args: BuildArgs) -> Result<()> {
         }
     }
 
-    let views = Views::load_cache(&cfg().views_cache_path(dialect))?;
+    let views = Views::load_cache(&cfg().views_cache_path_for(kind))?;
 
     create_dir(cfg().link_dir()).or_exit();
     create_dir(cfg().libexec_dir()).or_exit();
@@ -309,8 +310,8 @@ pub fn handle_build(args: BuildArgs) -> Result<()> {
 
 #[tokio::main(flavor = "current_thread")]
 pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
-    let dialect = resolved_dialect()?;
-    let cache_path = cfg().views_cache_path(dialect);
+    let kind = resolved_kind()?;
+    let cache_path = cfg().views_cache_path_for(kind);
 
     if args.rescan {
         handle_build(BuildArgs::default())?;
@@ -335,7 +336,7 @@ pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
         &cfg().postprocessors,
     ));
     let mut views = RunViews::from_views(views, args.all);
-    let unapplied = views.unapplied_actions(dialect);
+    let unapplied = views.unapplied_actions(kind.dialect());
     if !unapplied.is_empty() {
         wbog!(
             "{} action(s) require `commandshell build` to link/generate before running: {}",
@@ -368,14 +369,14 @@ pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
 
 /// Handle the list command
 pub fn handle_list(_cli: CliOpts, args: ListArgs) -> Result<()> {
-    let dialect = resolved_dialect()?;
-    if !args.json && !cfg().views_cache_path(dialect).is_file() {
+    let kind = resolved_kind()?;
+    if !args.json && !cfg().views_cache_path_for(kind).is_file() {
         handle_build(BuildArgs {
             no_apply: true,
             ..Default::default()
         })?;
     }
-    let mut views = list::load_listed_views(dialect, args.json)?;
+    let mut views = list::load_listed_views(kind, args.json)?;
     views.retain_tagged(&tags::build_filter(&args.tags, &cfg().postprocessors));
 
     if args.json {
@@ -770,7 +771,7 @@ pub fn handle_config(args: ConfigArgs) -> Result<()> {
 
 fn handle_config_path(args: ConfigPathArgs) -> Result<()> {
     if args.json {
-        let dialect = resolved_dialect()?;
+        let kind = resolved_kind()?;
         println!(
             "{}",
             serde_json::to_string_pretty(&serde_json::json!({
@@ -778,7 +779,7 @@ fn handle_config_path(args: ConfigPathArgs) -> Result<()> {
                 "remote_dir": &cfg().remote_dir,
                 "remote_manifest_path": cfg().remote_manifest_path(),
                 "libexec_dir": cfg().libexec_dir(),
-                "views_cache_path": cfg().views_cache_path(dialect),
+                "views_cache_path": cfg().views_cache_path_for(kind),
                 "main_config_path": cfg().main_config_path(),
                 "official_repo": OFFICIAL_REPO,
                 "registry_url": cfg().registry_url,

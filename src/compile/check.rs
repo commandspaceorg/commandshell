@@ -98,7 +98,7 @@ impl Views {
     /// `$PATH`; shadow detection is skipped when it is `None`.
     pub fn check_collisions(
         &self,
-        dialect: Dialect,
+        dialect: Option<Dialect>,
         procs: &PostprocessorMap,
         link_dir: Option<&Path>,
     ) -> CollisionReport {
@@ -164,11 +164,15 @@ impl Views {
                 let origin = format!("{}/{}", m.id, ac.id);
 
                 // names claimed by tag processors that resolve cleanly for `dialect`
-                let mut claimed: Vec<String> = resolve_action_postprocessors(m, ac, dialect, procs)
-                    .into_iter()
-                    .filter(|resolution| resolution.claims_name)
-                    .flat_map(|resolution| resolution.values)
-                    .collect();
+                let mut claimed: Vec<String> = dialect
+                    .map(|dialect| {
+                        resolve_action_postprocessors(m, ac, dialect, procs)
+                            .into_iter()
+                            .filter(|resolution| resolution.claims_name)
+                            .flat_map(|resolution| resolution.values)
+                            .collect()
+                    })
+                    .unwrap_or_default();
                 if let Variant::Alias(name) = &ac.variant {
                     claimed.push(name.clone());
                 }
@@ -267,7 +271,7 @@ mod tests {
     }
 
     fn collisions(views: &Views) -> CollisionReport {
-        views.check_collisions(Dialect::Zsh, &Config::default().postprocessors, None)
+        views.check_collisions(Some(Dialect::Zsh), &Config::default().postprocessors, None)
     }
 
     #[test]
