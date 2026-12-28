@@ -175,7 +175,7 @@ fn configured_shell() -> Option<Shell> {
 fn unsupported_shell() -> anyhow::Error {
     anyhow!(
         "$SHELL '{}' is not a supported shell: pass --shell <zsh|bash|fish|posix> or set `default_shell`",
-        cba::broc::SHELL.0
+        cba::broc::SHELL[0]
     )
 }
 
@@ -195,9 +195,14 @@ pub fn resolved() -> anyhow::Result<ShellCmd> {
     })
 }
 
+/// The resolved shell kind (`default_shell` or `$SHELL`).
+pub fn resolved_kind() -> anyhow::Result<ShellKind> {
+    configured_kind().ok_or_else(unsupported_shell)
+}
+
 /// The artifact dialect of the resolved shell.
 pub fn resolved_dialect() -> anyhow::Result<Dialect> {
-    let kind = configured_kind().ok_or_else(unsupported_shell)?;
+    let kind = resolved_kind()?;
     kind.dialect().ok_or_else(|| {
         anyhow!(
             "shell '{kind}' has no supported dialect: pass --shell <zsh|bash|fish|posix> or set `default_shell`"
@@ -226,14 +231,14 @@ pub fn resolve(flag: Option<Dialect>, pref: Option<Shell>) -> Option<Shell> {
     else {
         return current.map(|kind| Shell {
             kind,
-            path: Some(cba::broc::SHELL.0.clone().into()),
+            path: Some(cba::broc::SHELL[0].clone().into()),
         });
     };
 
     let path = pref
         .filter(|shell| shell.kind == kind)
         .and_then(|shell| shell.path)
-        .or_else(|| (current == Some(kind)).then(|| cba::broc::SHELL.0.clone().into()))
+        .or_else(|| (current == Some(kind)).then(|| cba::broc::SHELL[0].clone().into()))
         .or_else(|| which::which(kind.binary()).ok());
     Some(Shell { kind, path })
 }
