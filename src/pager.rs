@@ -6,9 +6,6 @@
 //! it is a terminal, otherwise the controlling tty, leaving stdout free for
 //! the picker's selection output.
 
-use std::io::IsTerminal;
-
-use cba::broc::TTY_OUT;
 use minus::{LineNumbers, Pager, hooks::Hook};
 
 use crate::cli::config::PagerConfig;
@@ -26,14 +23,7 @@ pub fn page(cfg: &PagerConfig, text: &str) {
     let _ = pager.remove_hook(Hook::PostPagerExit, 1);
     let _ = pager.add_hook(Hook::PostPagerExit, 1, Box::new(|_| {}));
 
-    let sink_set = if std::io::stderr().is_terminal() {
-        pager.set_output_sink(std::io::stderr()).is_ok()
-    } else if let Some(tty) = TTY_OUT.as_ref().and_then(|tty| tty.try_clone().ok()) {
-        pager.set_output_sink(tty).is_ok()
-    } else {
-        false
-    };
-    if !sink_set {
+    if !minus::sink::configure_tty_sink(&pager, false) {
         log::debug!("No terminal available for paging");
         return;
     }
