@@ -344,7 +344,7 @@ pub async fn handle_run(_cli: CliOpts, args: RunArgs) -> Result<()> {
             unapplied.join(", ")
         );
     }
-    let mm_cfg = get_mm_cfg(&crate::cli::paths::mm_cfg_path());
+    let mm_cfg = get_mm_cfg(crate::cli::paths::mm_cfg_path());
 
     // Reserved views (`actions`, `views`, and `remote` are dispatched directly by `start`).
     let exit_cmd = match args.view.as_str() {
@@ -416,7 +416,7 @@ pub fn handle_download(_cli: CliOpts, args: DownloadArgs) -> Result<()> {
     cliclack::log::success(format!(
         "Installed remote action '{}' to {}",
         prepared.id,
-        collapse_tilde(&cfg().remote_manifest_path())
+        collapse_tilde(cfg().remote_manifest_path())
     ))?;
     Ok(())
 }
@@ -809,7 +809,7 @@ fn handle_config_dump() -> Result<()> {
     if std::io::stdout().is_terminal() {
         let config = crate::cli::paths::config_path();
         if !config.exists() {
-            write_str(&config, include_str!("../../../assets/config/config.toml"))?;
+            write_str(config, include_str!("../../../assets/config/config.toml"))?;
             println!("Wrote config to {}", config.display());
         }
         let mm = crate::cli::paths::mm_cfg_path();
@@ -818,7 +818,7 @@ fn handle_config_dump() -> Result<()> {
             let mm_default = include_str!("../../../assets/config/mm.dev.toml");
             #[cfg(not(debug_assertions))]
             let mm_default = include_str!("../../../assets/config/mm.toml");
-            write_str(&mm, mm_default)?;
+            write_str(mm, mm_default)?;
             println!("Wrote mm config to {}", mm.display());
         }
     } else {

@@ -25,7 +25,7 @@ fn main() {
     log::debug!("{loaded:?}");
 
     config::init(loaded);
-    commandshell::run::mm_config::init_misc(&commandshell::cli::paths::mm_cfg_path());
+    commandshell::run::mm_config::init_misc(commandshell::cli::paths::mm_cfg_path());
 
     cfg().check_dirs_or_exit();
     cfg().ensure_main_view().__ebog();

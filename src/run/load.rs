@@ -56,7 +56,7 @@ impl RunViews {
             AliasOverrides::load(&crate::cli::paths::aliases_path()).unwrap_or_else(|e| {
                 log::error!(
                     "Failed to load {}: {e}; running without pinned aliases",
-                    collapse_tilde(&crate::cli::paths::aliases_path())
+                    collapse_tilde(crate::cli::paths::aliases_path())
                 );
                 AliasOverrides::default()
             });

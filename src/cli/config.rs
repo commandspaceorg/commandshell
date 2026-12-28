@@ -234,6 +234,7 @@ impl Config {
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(default, deny_unknown_fields)]
+#[derive(Default)]
 pub struct CompileConfig {
     pub auto_alias: bool,
     pub skip_after_hash: bool,
@@ -241,14 +242,6 @@ pub struct CompileConfig {
 
     // pub separator: String,
     // output-separator?
-}
-impl Default for CompileConfig {
-    fn default() -> Self {
-        Self {
-            auto_alias: false,
-            skip_after_hash: false,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]

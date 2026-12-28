@@ -78,7 +78,7 @@ where
             if should_prune(remote_ref) {
                 let _ = cliclack::log::warning(format!(
                     "{}: [actions.{key}] still binds cmd = \"@{remote_ref}\"",
-                    collapse_tilde(&path)
+                    collapse_tilde(path)
                 ));
             }
         }
